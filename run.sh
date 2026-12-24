@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# تشغيل محلي بأمر واحد
+
 set -euo pipefail
 cd "$(dirname "$0")"
 if [ ! -d .venv ]; then

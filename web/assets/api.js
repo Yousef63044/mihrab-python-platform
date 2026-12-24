@@ -1,4 +1,4 @@
-// طبقة الاتصال بالواجهة البرمجية + حفظ الجلسة محليًا
+
 const TOKEN_KEY = 'pylab.token';
 
 export const state = {

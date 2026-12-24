@@ -1,4 +1,4 @@
-// صفحة الدرس والتمارين التفاعلية + ملعب الأكواد
+
 import { api, state } from './api.js';
 import { codeBlock, escapeHtml, richText, toast } from './highlight.js';
 
@@ -185,12 +185,12 @@ export async function renderLesson(root, lessonId) {
   const solvedIds = new Set(exercises.filter((e) => e.solved).map((e) => e.id));
   const total = exercises.length;
 
-  // قائمة دروس الوحدة من المسار
+  
   let siblings = [];
   try {
     const course = (await api('/api/courses/python-arabic', { auth: false })).course;
     siblings = course.modules.find((m) => m.id === mod.id)?.lessons ?? [];
-  } catch { /* تجاهل */ }
+  } catch {  }
 
   root.innerHTML = `
   <div class="page">
@@ -256,7 +256,7 @@ export async function renderLesson(root, lessonId) {
     </div>
   </div>`;
 
-  // نسخ الكود
+  
   root.querySelectorAll('[data-copy]').forEach((btn) => {
     btn.addEventListener('click', async () => {
       const code = btn.closest('.code-block').querySelector('code').innerText;

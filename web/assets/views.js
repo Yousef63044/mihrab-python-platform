@@ -1,4 +1,4 @@
-// صفحات: الرئيسية، المسار، لوحة التقدم، الدخول
+
 import { api, state, login, signup, logout, DEMO } from './api.js';
 import { codeBlock, escapeHtml, toast, fmtDate } from './highlight.js';
 
@@ -39,7 +39,7 @@ export async function renderHome(root) {
     const { courses } = await api('/api/courses', { auth: false });
     const found = courses.find((c) => c.slug === COURSE_SLUG) || courses[0];
     if (found) course = (await api(`/api/courses/${found.slug}`, { auth: false })).course;
-  } catch { /* يظهر المحتوى الثابت */ }
+  } catch {  }
 
   const logged = Boolean(state.learner);
   const nextId = logged ? await api('/api/progress/next').then((d) => d.lesson_id).catch(() => null) : null;
@@ -115,7 +115,7 @@ export async function renderHome(root) {
 }
 
 function codeBlockInner(code) {
-  // نفس مُلوّن الكود لكن بدون إطار مزدوج
+  
   return code
     .replaceAll('&', '&amp;')
     .replaceAll('<', '&lt;')

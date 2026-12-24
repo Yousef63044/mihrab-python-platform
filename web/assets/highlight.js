@@ -1,4 +1,4 @@
-// تلوين بسيط لأكواد بايثون + أدوات نصية مشتركة
+
 const KEYWORDS = new Set(('False None True and as assert async await break class continue def del elif else except finally for from global if import in is lambda nonlocal not or pass raise return try while with yield match case').split(' '));
 const BUILTINS = new Set(('print len range int float str bool list dict set tuple sum max min abs round sorted enumerate zip type input open isinstance super property staticmethod classmethod any all map filter join split strip append format isinstance ValueError TypeError KeyError IndexError ZeroDivisionError FileNotFoundError json self').split(' '));
 
@@ -10,7 +10,7 @@ export function escapeHtml(text) {
     .replaceAll('"', '&quot;');
 }
 
-// يعزل المقاطع اللاتينية داخل نص عربي حتى لا يقلبها اتجاه السطر
+
 const LATIN_RUN = /[A-Za-z][A-Za-z0-9_.,;:!?()\[\]{}'"'+\-*/%=<>\\|]*/g;
 
 export function richText(text) {
@@ -34,7 +34,7 @@ export function highlight(code) {
   let i = 0;
   while (i < src.length) {
     const ch = src[i];
-    // تعليق حتى نهاية السطر
+    
     if (ch === '#') {
       let j = src.indexOf('\n', i);
       if (j === -1) j = src.length;
@@ -42,7 +42,7 @@ export function highlight(code) {
       i = j;
       continue;
     }
-    // نص بين علامات تنصيص (مع احترام الثلاثية)
+    
     if (ch === '"' || ch === "'") {
       const triple = src.slice(i, i + 3);
       const quote = triple === ch.repeat(3) ? ch.repeat(3) : ch;
@@ -52,7 +52,7 @@ export function highlight(code) {
       i = j;
       continue;
     }
-    // أرقام
+    
     if (/[0-9]/.test(ch) && !/[A-Za-z_]/.test(src[i - 1] || '')) {
       let j = i;
       while (j < src.length && /[0-9._]/.test(src[j])) j++;
@@ -60,7 +60,7 @@ export function highlight(code) {
       i = j;
       continue;
     }
-    // كلمات
+    
     if (/[A-Za-z_]/.test(ch)) {
       let j = i;
       while (j < src.length && /[A-Za-z0-9_]/.test(src[j])) j++;

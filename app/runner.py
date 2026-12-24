@@ -11,7 +11,7 @@ from pathlib import Path
 from .config import CODE_MEMORY_MB, CODE_OUTPUT_LIMIT, CODE_TIMEOUT_SECONDS
 
 
-def _limits() -> None:  # pragma: no cover - يعمل داخل العملية الفرعية فقط
+def _limits() -> None:
     limit = CODE_MEMORY_MB * 1024 * 1024
     resource.setrlimit(resource.RLIMIT_AS, (limit, limit))
     resource.setrlimit(resource.RLIMIT_CPU, (int(CODE_TIMEOUT_SECONDS) + 1, int(CODE_TIMEOUT_SECONDS) + 2))

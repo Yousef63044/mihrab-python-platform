@@ -1,4 +1,4 @@
-// الموجّه وتهيئة الواجهة
+
 import { loadSession, state } from './api.js';
 import { renderHome, renderCourse, renderDashboard, renderLogin } from './views.js';
 import { renderLesson, renderPlayground } from './lesson.js';

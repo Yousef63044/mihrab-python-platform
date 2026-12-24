@@ -96,7 +96,7 @@ def test_mcq_grading_and_progress(client, auth):
 
     repeat = client.post(f"/api/exercises/{exercise['id']}/answer", json={"index": 2}, headers=auth).json()
     assert repeat["is_correct"] is True
-    assert repeat["points_earned"] == 0  # لا نقاط مكرّرة
+    assert repeat["points_earned"] == 0
 
     done = client.post(f"/api/lessons/{lesson_id}/complete", headers=auth).json()
     assert done["status"] == "completed"
@@ -112,7 +112,7 @@ def test_fill_blank_grading(client, auth):
     lesson = client.get(f"/api/lessons/{lesson_id}", headers=auth).json()
     fill = next(ex for ex in lesson["exercises"] if ex["kind"] == "fill")
     result = client.post(f"/api/exercises/{fill['id']}/answer", json={"text": "  Print "}, headers=auth).json()
-    assert result["is_correct"] is True  # يتجاهل المسافات وحالة الأحرف
+    assert result["is_correct"] is True
 
 
 def test_code_output_grading(client, auth):

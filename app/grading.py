@@ -13,7 +13,7 @@ ARABIC_DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789")
 def normalize(text: str) -> str:
     """توحيد النص للمقارنة: تشكيل، مسافات، علامات ترقيم عربية، أرقام هندية."""
     text = unicodedata.normalize("NFKC", text or "").translate(ARABIC_DIGITS)
-    text = re.sub(r"[\u064B-\u0652\u0670\u0640]", "", text)  # تشكيل وتطويل
+    text = re.sub(r"[\u064B-\u0652\u0670\u0640]", "", text)
     text = text.replace("أ", "ا").replace("إ", "ا").replace("آ", "ا").replace("ى", "ي").replace("ة", "ه")
     text = re.sub(r"\s+", " ", text).strip().lower()
     return text.strip(" .،,;؛:!؟?")
@@ -65,7 +65,7 @@ def grade(exercise: dict, answer: dict) -> dict:
             feedback = "المخرجات لا تطابق المطلوب بعد."
         return _result(ok, points, feedback, {"expected": expected, "actual": actual, "run": run})
 
-    # free: تمرين تأملي يُصحح ذاتيًا
+
     text = str(answer.get("text", "")).strip()
     ok = len(text) >= 20
     return _result(ok, points, "سجّلنا إجابتك. قارنها بالحل النموذجي." if ok else "اكتب إجابة أطول قليلًا (20 حرفًا على الأقل).")
