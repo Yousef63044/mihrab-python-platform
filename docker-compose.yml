@@ -1,0 +1,11 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      PYLAB_SECRET: "${PYLAB_SECRET:-change-me-in-production}"
+      PYLAB_ALLOW_CODE_EXEC: "${PYLAB_ALLOW_CODE_EXEC:-1}"
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
